@@ -1,0 +1,29 @@
+{# COMPUTE PARENT PATH #}
+{% set parent = current_path|split('/')|slice(0, -1)|join('/') %}
+
+{# HEADER #}
+{% embed "@Admin/components/page-header.twig" with {
+	back: routes.base ~ (parent ? '/' ~ parent : ''),
+	title: context|capitalize,
+	subtitle: current_path
+} %}
+	{% block actions %}
+
+	    <form method="POST"
+		  action="{{ routes.delete }}"
+		  onsubmit="return confirm('Delete ALL {{ title }} cache?')">
+
+		{{ csrf_field() }}
+
+		<input type="hidden" name="path" value="{{ base_path }}">
+		<input type="hidden" name="type" value="{{ context }}">
+		<input type="hidden" name="current" value="{{ current_path }}">
+		    
+		<button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+		    Clear All {{ title }}
+		</button>
+
+	    </form>
+
+	{% endblock %}
+{% endembed %}

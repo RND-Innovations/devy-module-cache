@@ -1,0 +1,14 @@
+{
+    "name": "rnd-innovations/devy-module-cache",
+    "description": "Official DeVy module to control site-wide caching for pages, media, assets, and modules.",
+    "type": "devy-module",
+    "require": {
+        "php": "^8.3",
+        "rnd-innovations/devy-core": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "DeVy\\Modules\\Cache\\": "src/"
+        }
+    }
+}

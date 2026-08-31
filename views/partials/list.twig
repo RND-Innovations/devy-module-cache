@@ -1,0 +1,90 @@
+<div class="bg-white rounded-xl shadow divide-y">
+
+    {% for item in items %}
+
+        {% set item_path = (current_path ? current_path ~ '/' : '') ~ item.name %}
+
+        <div class="flex items-center justify-between p-3 hover:bg-gray-50 transition group">
+
+            {# LEFT SIDE (clickable for folders) #}
+            {% if item.type == 'dir' %}
+                <a href="{{ routes.view }}/{{ item_path }}"
+                   class="flex items-center gap-3 min-w-0 flex-1">
+
+            {% else %}
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+            {% endif %}
+
+                {# ICON BADGE #}
+                <div class="
+                    flex items-center justify-center
+                    w-8 h-8 rounded-full
+                    transition
+                    {% if item.type == 'dir' %}
+                        bg-yellow-100 text-yellow-600 group-hover:bg-yellow-200
+                    {% else %}
+                        bg-gray-100 text-gray-500
+                    {% endif %}
+                ">
+                    {% if item.type == 'dir' %}
+                        {{ icon('open', 'w-4 h-4')|raw }}
+                    {% else %}
+                        {{ icon('file', 'w-4 h-4')|raw }}
+                    {% endif %}
+                </div>
+
+                {# NAME + SUBTEXT #}
+                <div class="flex flex-col min-w-0">
+                    <span class="text-sm font-medium text-gray-800 truncate">
+                        {{ item.name }}
+                    </span>
+
+                    {% if item.type == 'dir' %}
+                        <span class="text-xs text-gray-400">
+                            Open folder
+                        </span>
+                    {% endif %}
+                </div>
+
+            {% if item.type == 'dir' %}
+                </a>
+            {% else %}
+                </div>
+            {% endif %}
+
+            {# RIGHT SIDE ACTIONS #}
+            <div class="flex items-center gap-2">
+
+                <form method="POST"
+                      action="{{ routes.delete }}"
+                      onsubmit="return confirm('Delete this item?')">
+
+                    {{ csrf_field() }}
+
+                    <input type="hidden" name="path" value="{{ item.path }}">
+                    <input type="hidden" name="type" value="{{ context }}">
+                    <input type="hidden" name="current" value="{{ current_path }}">
+
+                    <button
+                        class="px-3 py-1.5 text-xs font-medium
+                               text-red-600 bg-red-50 border border-red-200
+                               rounded-lg hover:bg-red-100 hover:text-red-700
+                               transition">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="p-6 text-gray-500 text-sm text-center">
+            No cache found.
+        </div>
+
+    {% endfor %}
+
+</div>
